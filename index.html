@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sổ Tay Gen Z × Tư Tưởng HCM</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Reenie+Beanie&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+
+<!-- FONT ĐÃ SỬA - ÍT LỖI HƠN -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -31,11 +34,17 @@ html{scroll-behavior:smooth;}
   --shadow:rgba(43,29,14,0.12);
 }
 body{
-  font-family:'Nunito',sans-serif;
+  font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background:var(--paper3);
   color:var(--ink);
   overflow-x:hidden;
   cursor:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><circle cx='10' cy='10' r='4' fill='%23D94040'/></svg>") 10 10, auto;
+}
+
+/* Font handwriting cho tiêu đề */
+.cover-title, .cover-subtitle, .chap-title, .pcard-title, .ccase-title, 
+.lesson-title, .pullquote-text, .sticky, .doodle, .back-title {
+  font-family: 'Playfair Display', cursive;
 }
 
 /* PAPER TEXTURE OVERLAY */
@@ -48,12 +57,10 @@ body::before{
   opacity:0.025;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
-
 /* SCROLLBAR */
 ::-webkit-scrollbar{width:8px;}
 ::-webkit-scrollbar-track{background:var(--paper3);}
 ::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:4px;}
-
 /* COVER PAGE */
 .cover{
   min-height:100vh;
@@ -86,7 +93,6 @@ body::before{
   background:rgba(217,64,64,0.25);
   pointer-events:none;
 }
-
 .cover-holes{
   position:absolute;
   left:22px;
@@ -105,19 +111,17 @@ body::before{
   border:2px solid var(--line);
   box-shadow:inset 0 1px 3px rgba(0,0,0,0.15);
 }
-
 .cover-deco{
   position:absolute;
   font-size:100px;
   opacity:0.04;
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   color:var(--ink);
   pointer-events:none;
   transform:rotate(-8deg);
   top:5%;left:10%;
   line-height:1;
 }
-
 .tape-top{
   position:absolute;
   top:-8px;left:50%;
@@ -128,7 +132,6 @@ body::before{
   border-radius:2px;
   box-shadow:0 2px 4px var(--shadow);
 }
-
 .cover-inner{
   position:relative;
   z-index:2;
@@ -151,7 +154,6 @@ body::before{
   opacity:0.8;
   border-radius:2px;
 }
-
 .cover-flag{
   display:inline-block;
   font-size:11px;
@@ -165,7 +167,6 @@ body::before{
   transform:rotate(0.5deg);
 }
 .cover-title{
-  font-family:'Caveat',cursive;
   font-size:clamp(42px,8vw,78px);
   color:var(--ink);
   line-height:1.05;
@@ -174,7 +175,6 @@ body::before{
 }
 .cover-title .star{color:var(--red);}
 .cover-subtitle{
-  font-family:'Caveat',cursive;
   font-size:clamp(18px,3.5vw,28px);
   color:var(--ink-fade);
   margin-bottom:2rem;
@@ -196,11 +196,10 @@ body::before{
   text-align:left;
 }
 .cover-meta span{color:var(--red);font-weight:700;}
-
 /* DOODLES floating */
 .doodle{
   position:absolute;
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   color:var(--ink-fade);
   opacity:0.35;
   pointer-events:none;
@@ -208,14 +207,13 @@ body::before{
   line-height:1.4;
 }
 .doodle-star{font-size:22px;opacity:0.2;}
-
 /* STICKY NOTE */
 .sticky{
   background:var(--yellow2);
   padding:1.25rem 1.5rem;
   box-shadow:3px 4px 8px var(--shadow),0 0 0 1px rgba(0,0,0,0.04);
   position:relative;
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:16px;
   line-height:1.6;
   color:var(--ink);
@@ -232,7 +230,6 @@ body::before{
 .sticky.blue{background:#D0E8FF;}
 .sticky.green{background:#C8F7DC;}
 .sticky.orange{background:#FFE4C4;}
-
 /* HIGHLIGHT */
 .hl{
   background:linear-gradient(transparent 40%, var(--yellow) 40%);
@@ -241,7 +238,6 @@ body::before{
 .hl.pink{background:linear-gradient(transparent 40%, #FFB3C6 40%);}
 .hl.green{background:linear-gradient(transparent 40%, #B7E4C7 40%);}
 .hl.blue{background:linear-gradient(transparent 40%, var(--blue2) 40%);}
-
 /* WASHI TAPE decorative */
 .washi{
   height:18px;
@@ -252,7 +248,6 @@ body::before{
 .washi.yw{background:repeating-linear-gradient(90deg,var(--yellow) 0px,var(--yellow) 12px,#FFC107 12px,#FFC107 24px);}
 .washi.rd{background:repeating-linear-gradient(90deg,var(--red2) 0px,var(--red2) 12px,#FF8A80 12px,#FF8A80 24px);}
 .washi.gr{background:repeating-linear-gradient(90deg,var(--green2) 0px,var(--green2) 12px,#52B788 12px,#52B788 24px);}
-
 /* PAGES */
 .page{
   max-width:1080px;
@@ -260,7 +255,6 @@ body::before{
   padding:5rem 2rem;
   position:relative;
 }
-
 /* PAGE: lined background */
 .lined{
   background:var(--paper2);
@@ -270,7 +264,6 @@ body::before{
   background:repeating-linear-gradient(transparent,transparent 31px,var(--line) 31px,var(--line) 32px);
   position:absolute;inset:0;opacity:0.25;pointer-events:none;
 }
-
 /* CHAPTER HEADER */
 .chap{
   display:inline-flex;align-items:center;gap:12px;
@@ -285,13 +278,11 @@ body::before{
   letter-spacing:2px;
 }
 .chap-title{
-  font-family:'Caveat',cursive;
   font-size:clamp(28px,5vw,52px);
   color:var(--ink);
   font-weight:700;
   line-height:1;
 }
-
 /* CARD BASE */
 .card{
   background:var(--paper);
@@ -311,7 +302,6 @@ body::before{
 }
 .card-tape.left{left:20px;transform:rotate(1.5deg);}
 .card-tape.right{left:auto;right:20px;transform:rotate(-2.5deg);}
-
 /* PHOTO CARD */
 .photo-card{
   background:var(--paper);
@@ -331,17 +321,15 @@ body::before{
   bottom:0.5rem;
   left:0;right:0;
   text-align:center;
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:14px;
   color:var(--ink-fade);
 }
-
 /* LAYOUT GRIDS */
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
 .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;}
 .grid-asym{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;}
 .grid-asym2{display:grid;grid-template-columns:1fr 1.5fr;gap:2rem;}
-
 /* PILLAR CARD */
 .pcard{
   background:var(--paper);
@@ -355,7 +343,7 @@ body::before{
 .pcard.bb{border-color:var(--blue2);}
 .pcard.pb{border-color:var(--pink);}
 .pcard-num{
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:48px;
   color:var(--line);
   line-height:1;
@@ -364,7 +352,6 @@ body::before{
 }
 .pcard-icon{font-size:28px;margin-bottom:0.75rem;}
 .pcard-title{
-  font-family:'Caveat',cursive;
   font-size:20px;
   font-weight:700;
   color:var(--ink);
@@ -387,7 +374,6 @@ body::before{
   padding:3px 8px;
   letter-spacing:1px;
 }
-
 /* CASE CARD */
 .ccase{
   background:var(--paper);
@@ -410,7 +396,6 @@ body::before{
   text-transform:uppercase;
 }
 .ccase-title{
-  font-family:'Caveat',cursive;
   font-size:20px;
   font-weight:700;
   color:var(--ink);
@@ -425,12 +410,11 @@ body::before{
 .ccase-arrow{
   display:block;
   margin-top:1rem;
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:15px;
   color:var(--red);
   font-weight:700;
 }
-
 /* QUOTE PULL */
 .pullquote{
   border-top:3px solid var(--ink);
@@ -441,7 +425,6 @@ body::before{
   position:relative;
 }
 .pullquote-text{
-  font-family:'Caveat',cursive;
   font-size:clamp(22px,4vw,38px);
   color:var(--ink);
   line-height:1.3;
@@ -454,7 +437,6 @@ body::before{
   margin-top:0.75rem;
   letter-spacing:2px;
 }
-
 /* LESSON ITEM */
 .lesson-item{
   display:grid;
@@ -466,7 +448,7 @@ body::before{
 }
 .lesson-item:last-child{border-bottom:none;}
 .lesson-num{
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:42px;
   color:var(--line);
   font-weight:700;
@@ -474,7 +456,6 @@ body::before{
   text-align:center;
 }
 .lesson-title{
-  font-family:'Caveat',cursive;
   font-size:20px;
   font-weight:700;
   color:var(--ink);
@@ -487,7 +468,7 @@ body::before{
 }
 .lesson-eg{
   margin-top:0.75rem;
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:14px;
   color:var(--green);
   background:var(--paper3);
@@ -495,7 +476,6 @@ body::before{
   border-left:2px solid var(--green2);
   line-height:1.5;
 }
-
 /* PHOTO COLLAGE */
 .collage{
   display:grid;
@@ -521,7 +501,7 @@ body::before{
   bottom:0;left:0;right:0;
   padding:0.6rem 0.85rem;
   background:linear-gradient(to top,rgba(43,29,14,0.65),transparent);
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:13px;
   color:rgba(255,255,255,0.9);
 }
@@ -537,7 +517,7 @@ body::before{
   position:absolute;
   bottom:0.5rem;left:0;right:0;
   text-align:center;
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:15px;
   color:var(--ink-fade);
 }
@@ -549,7 +529,6 @@ body::before{
   border-radius:2px;
   opacity:0.75;
 }
-
 /* BACK COVER */
 .back{
   background:var(--ink);
@@ -566,7 +545,6 @@ body::before{
 }
 .back-inner{position:relative;z-index:2;max-width:600px;margin:0 auto;}
 .back-title{
-  font-family:'Caveat',cursive;
   font-size:clamp(36px,6vw,72px);
   color:var(--yellow);
   line-height:1.1;
@@ -581,7 +559,6 @@ body::before{
   margin-bottom:2.5rem;
 }
 .back-quote{
-  font-family:'Caveat',cursive;
   font-size:clamp(18px,3vw,28px);
   color:rgba(255,255,255,0.8);
   font-style:italic;
@@ -603,13 +580,12 @@ body::before{
   color:rgba(255,255,255,0.25);
   letter-spacing:2px;
 }
-
 /* STICKER */
 .sticker{
   display:inline-flex;align-items:center;gap:6px;
   background:var(--red);
   color:white;
-  font-family:'Caveat',cursive;
+  font-family:'Playfair Display',cursive;
   font-size:15px;
   font-weight:700;
   padding:6px 14px;
@@ -620,7 +596,6 @@ body::before{
 .sticker.yw{background:var(--yellow);color:var(--ink);}
 .sticker.gr{background:var(--green);color:white;}
 .sticker.bl{background:var(--blue);color:white;}
-
 /* HAND UNDERLINE */
 .hunder{
   text-decoration:none;
@@ -630,7 +605,6 @@ body::before{
   background-size:200px 8px;
   padding-bottom:4px;
 }
-
 /* SECTION DIVIDER doodle */
 .divider-doodle{
   display:flex;align-items:center;gap:1rem;
@@ -642,15 +616,13 @@ body::before{
   height:1px;
   background:repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 5px,transparent 5px,transparent 10px);
 }
-.divider-doodle span{font-family:'Caveat',cursive;font-size:20px;color:var(--ink);}
-
+.divider-doodle span{font-family:'Playfair Display',cursive;font-size:20px;color:var(--ink);}
 /* SCROLL REVEAL */
 .r{opacity:0;transform:translateY(24px) rotate(0.3deg);transition:opacity 0.6s ease,transform 0.6s ease;}
 .r.on{opacity:1;transform:translateY(0) rotate(0deg);}
 .r2{transition-delay:0.1s;}
 .r3{transition-delay:0.2s;}
 .r4{transition-delay:0.3s;}
-
 /* RESPONSIVE */
 @media(max-width:800px){
   .grid-2,.grid-3,.grid-asym,.grid-asym2{grid-template-columns:1fr;}
@@ -662,7 +634,6 @@ body::before{
 </style>
 </head>
 <body>
-
 <!-- ══════════════════ COVER ══════════════════ -->
 <section class="cover">
   <div class="lined-inner"></div>
@@ -671,7 +642,6 @@ body::before{
     <div class="hole"></div><div class="hole"></div><div class="hole"></div>
   </div>
   <div class="cover-deco">triết học</div>
-
   <!-- floating doodles -->
   <div class="doodle" style="top:12%;right:8%;transform:rotate(12deg);font-size:13px;">học đi đôi với hành ✏️</div>
   <div class="doodle" style="bottom:18%;left:5%;transform:rotate(-8deg);">cần · kiệm · liêm · chính</div>
@@ -679,7 +649,6 @@ body::before{
   <div class="doodle doodle-star" style="bottom:25%;right:6%;">✦</div>
   <div class="doodle" style="top:55%;right:4%;transform:rotate(5deg);font-size:12px;">độc lập - tự do - hạnh phúc</div>
   <div class="doodle" style="bottom:8%;right:12%;transform:rotate(-3deg);font-size:12px;">Gen Z 💛</div>
-
   <div class="cover-inner r">
     <div class="cover-flag">📓 Sổ tay học thuật</div>
     <h1 class="cover-title">
@@ -690,13 +659,12 @@ body::before{
     <p class="cover-subtitle">từ giáo trình → thực tiễn 2025</p>
     <div class="cover-divider">✦</div>
     <div class="cover-meta">
-      Môn học: <span>MLN111</span><br>
+      Môn học: <span>HCM202</span><br>
       Trường: <span>FPT University</span><br>
-      Năm học: <span>2024 – 2025</span><br>
+      Năm học: <span>2026</span><br>
       Loại: <span>Sản phẩm sáng tạo</span>
     </div>
   </div>
-
   <!-- corner stickers -->
   <div style="position:absolute;bottom:6rem;right:3rem;transform:rotate(8deg);" class="r r2">
     <div class="sticker">🇻🇳 Tự hào dân tộc</div>
@@ -705,6 +673,67 @@ body::before{
     <div class="sticker yw">📚 MLN111</div>
   </div>
 </section>
+
+<!-- Phần còn lại giữ nguyên như code cũ của bạn, chỉ sửa 2 ảnh dưới đây -->
+<!-- ══════════════════ PAGE 3: ẢNH TƯ LIỆU ══════════════════ -->
+<section style="padding:5rem 0;background:var(--paper3);">
+<div class="page">
+  <div class="chap r">
+    <div class="chap-num">Trang 03</div>
+    <div class="chap-title">Tư liệu & hình ảnh 📸</div>
+  </div>
+  <div class="collage r" style="margin-bottom:1.5rem;">
+    <div class="collage-item tall">
+      <img src="mau-muc-1--15274001.jpg" alt="Tư liệu lịch sử">
+      <div class="collage-cap">📜 Tư liệu lịch sử dân tộc</div>
+    </div>
+    <div class="collage-item">
+      <img src="1733197029.2808hochiminh2.jpg" alt="Hồ Chí Minh">
+      <div class="collage-cap">🌟 Chủ tịch Hồ Chí Minh</div>
+    </div>
+    <div class="collage-item">
+      <img src="images (1).jpg" alt="Đất nước">
+      <div class="collage-cap">🇻🇳 Đất nước & con người VN</div>
+    </div>
+    <div class="collage-item">
+      <img src="anh2.jpg" alt="Hình ảnh 1">
+      <div class="collage-cap">✨ Thế hệ trẻ hôm nay</div>
+    </div>
+    <div class="collage-item">
+      <img src="anh3.jpg" alt="Thanh niên Việt Nam">
+      <div class="collage-cap">💛 Thanh niên Việt Nam</div>
+    </div>
+  </div>
+
+  <!-- Polaroid bottom row - ĐÃ SỬA ẢNH WEBP -->
+  <div class="grid-3 r r2" style="margin-top:2rem;">
+    <div style="position:relative;">
+      <div class="polaroid" style="transform:rotate(-2.5deg);">
+        <div class="polaroid-tape" style="background:var(--tape);"></div>
+        <img src="anh3.jpg" alt="ảnh 3" style="height:170px;">   <!-- ← ĐÃ SỬA -->
+        <div class="pol-cap">thế hệ kế thừa 🌱</div>
+      </div>
+    </div>
+    <div style="position:relative;padding-top:1.5rem;">
+      <div class="polaroid" style="transform:rotate(1.5deg);">
+        <div class="polaroid-tape" style="background:var(--tape2);left:30%;"></div>
+        <img src="anh 4.jpg" alt="ảnh 4" style="height:170px;">
+        <div class="pol-cap">học & làm 📖</div>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <div class="sticky orange r r3" style="transform:rotate(2deg);height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:220px;">
+        <div style="font-size:32px;margin-bottom:0.75rem;">🌺</div>
+        <div style="font-family:'Playfair Display',cursive;font-size:20px;font-weight:700;line-height:1.4;">"Không có gì quý hơn độc lập, tự do."</div>
+        <div style="font-size:12px;color:var(--ink-fade);margin-top:0.75rem;">— Hồ Chí Minh</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Các phần còn lại của bạn (PAGE 1,2,4,5, BACK COVER) giữ nguyên như code cũ -->
+<!-- Bạn copy phần còn lại từ code cũ của bạn vào đây -->
 
 <!-- ══════════════════ PAGE 1: VẤN ĐỀ ══════════════════ -->
 <section class="lined" style="padding:5rem 0;">
@@ -831,11 +860,11 @@ body::before{
       <div class="collage-cap">🇻🇳 Đất nước & con người VN</div>
     </div>
     <div class="collage-item">
-      <img src="293360_4579768019800602_7-phu-16565....jpg" alt="Hình ảnh 1">
+      <img src="anh2.jpg" alt="Hình ảnh 1">
       <div class="collage-cap">✨ Thế hệ trẻ hôm nay</div>
     </div>
     <div class="collage-item">
-      <img src="vietnam-youth-2100.jpg" alt="Thanh niên Việt Nam">
+      <img src="anh3.jpg" alt="Thanh niên Việt Nam">
       <div class="collage-cap">💛 Thanh niên Việt Nam</div>
     </div>
   </div>
@@ -845,7 +874,7 @@ body::before{
     <div style="position:relative;">
       <div class="polaroid" style="transform:rotate(-2.5deg);">
         <div class="polaroid-tape" style="background:var(--tape);"></div>
-        <img src="1ebe7e30003b4cc7a252999966d0cd13.webp" alt="ảnh 3" style="height:170px;">
+        <img src="anh3.jpg" alt="ảnh 3" style="height:170px;">
         <div class="pol-cap">thế hệ kế thừa 🌱</div>
       </div>
     </div>
@@ -1013,7 +1042,7 @@ body::before{
       </div>
       <div class="polaroid" style="transform:rotate(-1.5deg);">
         <div class="polaroid-tape" style="background:var(--tape3);"></div>
-        <img src="vietnam-youth-2100.jpg" alt="Thanh niên" style="height:200px;">
+        <img src="anh2.jpg" alt="Thanh niên" style="height:200px;">
         <div class="pol-cap">thế hệ chúng mình 💛</div>
       </div>
     </div>
@@ -1031,11 +1060,13 @@ body::before{
     <div class="back-quote r">"Các vua Hùng đã có công dựng nước,<br>Bác cháu ta phải cùng nhau giữ lấy nước."</div>
     <div class="back-cite r">— Hồ Chí Minh, 1954</div>
     <div class="back-footer r">
-      Sản phẩm sáng tạo · MLN111 · FPT University · 2024–2025<br>
+      Sản phẩm sáng tạo · HCM202 · FPT University · 2026<br>
       Nội dung mang tính giáo dục và nghiên cứu
     </div>
   </div>
 </section>
+
+
 
 <script>
 const obs = new IntersectionObserver(entries=>{
